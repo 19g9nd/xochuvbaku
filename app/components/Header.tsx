@@ -17,7 +17,7 @@ export function Header({
   isMenuOpen = false,
 }: HeaderProps) {
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 backdrop-blur-md bg-white/85 border-b border-black/[0.04] px-4 md:px-6 py-2.5 md:py-3">
+    <header className="fixed top-0 left-0 right-0 z-40 backdrop-blur-md border-b border-black/[0.04] px-4 md:px-6 py-2.5 md:py-3" style={{ backgroundColor: "var(--tour-header-background, rgba(255,255,255,0.85))" }}>
       <div className="max-w-md md:max-w-6xl mx-auto flex items-center justify-between gap-4">
 
         {/* === ЛОГОТИП === */}
@@ -35,10 +35,10 @@ export function Header({
             />
           </div>
           <div className="flex flex-col">
-            <span className="text-xs tracking-widest font-sans font-semibold uppercase text-brand-blue">
+            <span className="text-xs tracking-widest font-sans font-semibold uppercase" style={{ color: "var(--tour-accent, #508bf5)" }}>
               Baku Walks
             </span>
-            <span className="font-serif italic text-xs text-[#4A5568] leading-none">
+            <span className="font-serif italic text-xs leading-none" style={{ color: "var(--tour-header-text, #4A5568)" }}>
               with Raccoon
             </span>
           </div>
@@ -48,14 +48,21 @@ export function Header({
         <div className="flex items-center gap-2 md:gap-3">
 
           {/* Язык */}
-          <div className="flex items-center p-1 bg-black/[0.05] rounded-full border border-black/[0.04]">
+          <div
+            className="flex items-center p-1 rounded-full border"
+            style={{
+              backgroundColor: "color-mix(in srgb, var(--tour-header-text, #4A5568) 8%, transparent)",
+              borderColor: "color-mix(in srgb, var(--tour-header-text, #4A5568) 8%, transparent)",
+            }}
+          >
             <button
               onClick={() => onLangChange("ru")}
               className={`px-2.5 py-0.5 rounded-full text-xs transition-all cursor-pointer font-sans ${
                 lang === "ru"
-                  ? "font-bold text-white bg-brand-blue shadow-sm"
-                  : "font-semibold text-slate-500 hover:text-[#171C24]"
+                  ? "font-bold text-white shadow-sm"
+                  : "font-semibold hover:opacity-80"
               }`}
+              style={lang === "ru" ? { backgroundColor: "var(--tour-accent, #508bf5)" } : { color: "var(--tour-header-text, #4A5568)" }}
             >
               RU
             </button>
@@ -63,9 +70,10 @@ export function Header({
               onClick={() => onLangChange("en")}
               className={`px-2.5 py-0.5 rounded-full cursor-pointer text-xs transition-all font-sans ${
                 lang === "en"
-                  ? "font-bold text-white bg-brand-blue shadow-sm"
-                  : "font-semibold text-slate-500 hover:text-[#171C24]"
+                  ? "font-bold text-white shadow-sm"
+                  : "font-semibold hover:opacity-80"
               }`}
+              style={lang === "en" ? { backgroundColor: "var(--tour-accent, #508bf5)" } : { color: "var(--tour-header-text, #4A5568)" }}
             >
               EN
             </button>
@@ -78,9 +86,15 @@ export function Header({
             aria-expanded={isMenuOpen}
             className={`h-9 px-3 md:px-4 rounded-full flex items-center gap-2 transition-all font-sans font-semibold text-xs md:text-sm ${
               isMenuOpen
-                ? "bg-brand-blue text-white shadow-md"
-                : "bg-black/[0.04] text-[#171C24] hover:bg-black/[0.08]"
+              ? "text-white shadow-md"
+              : "hover:opacity-80"
             }`}
+            style={isMenuOpen
+            ? { backgroundColor: "var(--tour-accent, #508bf5)" }
+            : {
+                color: "var(--tour-header-text, #171C24)",
+                backgroundColor: "color-mix(in srgb, var(--tour-header-text, #171C24) 8%, transparent)",
+              }}
           >
             {/* Иконка: hamburger ⇄ X */}
             {isMenuOpen ? (

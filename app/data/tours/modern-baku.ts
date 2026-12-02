@@ -140,6 +140,7 @@ export const modernBaku: TourData = {
   },
 
   booking: {
+    guideAlt: { ru: "Гид по Баку", en: "Baku tour guide" },
     certified: { ru: "Сертифицированный гид", en: "Certified Guide" },
     guideName: { ru: "Туры Raccoon по Баку", en: "Raccoon's Baku Tours" },
     guideSub: {
@@ -165,6 +166,22 @@ export const modernBaku: TourData = {
   price: 50,
   duration: "~2.5 часа",
   relatedTours: ["icheri-sheher", "night-baku"],
+  theme: {
+    headerBackground: "rgba(12, 35, 44, 0.9)",
+    headerText: "#d8e7e5",
+    heading: "#12343b",
+    body: "#264b4b",
+    muted: "#52716d",
+    accent: "#147d73",
+    accentSoft: "#b9e8d8",
+    cardBackground: "#fbfffc",
+    border: "rgba(20, 125, 115, 0.18)",
+  },
+  copy: {
+    scrollPrompt: { ru: "Начать прогулку", en: "Start exploring" },
+    relatedEyebrow: { ru: "Продолжите знакомство", en: "Keep exploring" },
+    relatedTitle: { ru: "Другие маршруты Баку", en: "More Baku walks" },
+  },
 
 themeColors: [
   [222, 245, 235],   // #DEF5EB - Hero: Свежая мята (утро)

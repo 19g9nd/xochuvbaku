@@ -57,6 +57,7 @@ export interface PracticalData {
   points: Record<Lang, string[]>;
 }
 export interface BookingData {
+  guideAlt?: Record<Lang, string>;
   certified: Record<Lang, string>;
   guideName: Record<Lang, string>;
   guideSub: Record<Lang, string>;
@@ -69,6 +70,33 @@ export interface BookingData {
   ctaPrimary: Record<Lang, string>;
   ctaSecondary: Record<Lang, string>;
 }
+
+export interface TourTheme {
+  headerBackground: string;
+  headerText: string;
+  heading: string;
+  body: string;
+  muted: string;
+  accent: string;
+  accentSoft: string;
+  cardBackground: string;
+  border: string;
+}
+
+export interface TourPageCopy {
+  scrollPrompt: Record<Lang, string>;
+  sectionImageCaption: Record<Lang, string>;
+  sectionImageLabel: Record<Lang, string>;
+  themeImageAlt: Record<Lang, string>;
+  themeImageLabel: Record<Lang, string>;
+  relatedEyebrow: Record<Lang, string>;
+  relatedTitle: Record<Lang, string>;
+  bookingMessage: Record<Lang, string>;
+  stickyLabel: Record<Lang, string>;
+  priceFrom: Record<Lang, string>;
+  stickyCta: Record<Lang, string>;
+}
+
 export interface TourData {
   slug: string;                  // ← URL: /tour/icheri-sheher
   hero: HeroData;
@@ -80,4 +108,6 @@ export interface TourData {
   duration: string;              // ← "~3 часа"
   relatedTours?: string[];       // ← ручной подбор рекомендаций
   themeColors?: ColorStop[];     // ← опционально: своя палитра
+  theme?: Partial<TourTheme>;    // ← опциональные цвета интерфейса тура
+  copy?: Partial<TourPageCopy>;  // ← опциональные подписи интерфейса тура
 }

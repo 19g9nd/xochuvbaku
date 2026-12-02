@@ -1,5 +1,11 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Tour content and appearance
+
+Tour routes are configured in `app/data/tours/`. Edit the localized `hero`, `sections`, `themes`, `practical`, and `booking` fields there to customize page copy. Optional `copy` entries override interface labels and booking messages, while optional `theme` entries override the page palette, including `headerBackground` and `headerText`. Unspecified overrides use the defaults in `app/components/TourPage.tsx`.
+
+Traveler reviews and their localized page copy are configured in `app/data/reviews.ts`; the page is available at `/reviews`.
+
 ## Getting Started
 
 First, run the development server:

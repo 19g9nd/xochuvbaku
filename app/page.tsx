@@ -12,6 +12,9 @@ export default function Home() {
         <p className="text-[#4A5568] mt-2">
           Пешеходные экскурсии по Баку
         </p>
+        <Link href="/reviews" className="mt-4 inline-flex text-sm font-semibold text-brand-blue hover:underline">
+          Отзывы путешественников
+        </Link>
       </header>
 
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

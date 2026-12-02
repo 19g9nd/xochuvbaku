@@ -22,19 +22,19 @@ export function ThemeCard({ lang, title, desc, index, image }: ThemeCardProps) {
     >
       <div className="flex items-start gap-4 py-2">
         {/* Декоративная звездочка */}
-        <span className="text-xl font-serif text-[#94a3b8] mt-0.5">✦</span>
+        <span className="text-xl font-serif mt-0.5" style={{ color: "var(--tour-accent)" }}>✦</span>
         
         <div className="flex-1">
           {/* Контент с изображением */}
           <div className="flex flex-col sm:flex-row gap-4">
             <div className="flex-1">
-              <h4 className="font-bold text-[#1c2a38] mb-1">{title[lang]}</h4>
-              <p className="text-sm text-[#1c2a38]/65 leading-relaxed">{desc[lang]}</p>
+              <h4 className="font-bold mb-1" style={{ color: "var(--tour-heading)" }}>{title[lang]}</h4>
+              <p className="text-sm leading-relaxed" style={{ color: "var(--tour-body)" }}>{desc[lang]}</p>
             </div>
             
             {/* Изображение - элегантный акцент */}
             {image && (
-              <div className="relative flex-shrink-0 w-full sm:w-24 h-20 rounded-lg overflow-hidden bg-[#f5f0e6] group">
+              <div className="relative flex-shrink-0 w-full sm:w-24 h-20 rounded-lg overflow-hidden group" style={{ backgroundColor: "var(--tour-card-background)" }}>
                 <Image
                   src={image}
                   alt={title[lang]}
@@ -42,7 +42,7 @@ export function ThemeCard({ lang, title, desc, index, image }: ThemeCardProps) {
                   className="object-cover transition-all duration-500 group-hover:scale-105"
                 />
                 {/* Легкая затемненная градиентная рамка */}
-                <div className="absolute inset-0 border border-[#c6a052]/10 rounded-lg pointer-events-none" />
+                <div className="absolute inset-0 rounded-lg border pointer-events-none" style={{ borderColor: "var(--tour-border)" }} />
               </div>
             )}
           </div>
