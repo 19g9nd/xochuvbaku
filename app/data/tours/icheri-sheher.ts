@@ -152,6 +152,7 @@ export const icheriSheher: TourData = {
         },
     },
     booking: {
+        guideAlt: { ru: "Гид по Баку", en: "Baku tour guide" },
         certified: { ru: "Сертифицированный гид", en: "Certified Guide" },
         guideName: { ru: "Туры Raccoon по Баку", en: "Raccoon's Baku Tours" },
         guideSub: { ru: "...", en: "..." },

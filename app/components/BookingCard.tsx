@@ -1,29 +1,31 @@
 "use client";
 
 import Image from "next/image";
-import { Lang, BookingData } from "../types";
+import { Lang, BookingData, TourPageCopy } from "../types";
 
 interface BookingCardProps {
   lang: Lang;
   data: BookingData;
+  bookingMessage?: TourPageCopy["bookingMessage"];
 }
 
-export function BookingCard({ lang, data }: BookingCardProps) {
+export function BookingCard({ lang, data, bookingMessage }: BookingCardProps) {
   const waHref = `https://wa.me/?text=${encodeURIComponent(
-    lang === "ru"
-      ? "Здравствуйте! Хочу узнать свободные даты."
-      : "Hello! I'd like to check available dates."
+    bookingMessage?.[lang] ??
+      (lang === "ru"
+        ? "Здравствуйте! Хочу узнать свободные даты."
+        : "Hello! I'd like to check available dates.")
   )}`;
 
   return (
     <section className="my-10 md:my-14 px-5">
-      <div className="max-w-md mx-auto p-7 md:p-8 rounded-3xl bg-white/90 border border-brand-blue/20 shadow-sm">
+      <div className="max-w-md mx-auto p-7 md:p-8 rounded-3xl border shadow-sm" style={{ backgroundColor: "var(--tour-card-background)", borderColor: "var(--tour-border)" }}>
         {/* Header */}
         <div className="flex items-center gap-4 mb-6">
-          <div className="w-16 h-16 rounded-2xl overflow-hidden ring-2 ring-brand-blue/30 shadow-md flex-shrink-0">
+          <div className="w-16 h-16 rounded-2xl overflow-hidden shadow-md flex-shrink-0" style={{ boxShadow: "0 0 0 2px var(--tour-accent)" }}>
             <Image
               src="/images/raccoon-guide.png"
-              alt={lang === "ru" ? "Гид" : "Guide"}
+              alt={data.guideAlt?.[lang] ?? (lang === "ru" ? "Гид" : "Guide")}
               width={64}
               height={64}
               className="w-full h-full object-cover"
@@ -31,39 +33,39 @@ export function BookingCard({ lang, data }: BookingCardProps) {
           </div>
 
           <div className="flex-1 min-w-0">
-            <div className="inline-block px-2 py-0.5 rounded text-[11px] font-semibold bg-brand-chartreuse text-[#171C24] mb-1">
+            <div className="inline-block px-2 py-0.5 rounded text-[11px] font-semibold mb-1" style={{ backgroundColor: "var(--tour-accent-soft)", color: "var(--tour-heading)" }}>
               {data.certified[lang]}
             </div>
-            <h4 className="font-serif text-lg font-bold text-[#171C24] leading-tight">
+            <h4 className="font-serif text-lg font-bold leading-tight" style={{ color: "var(--tour-heading)" }}>
               {data.guideName[lang]}
             </h4>
-            <p className="text-xs text-[#4A5568]">{data.guideSub[lang]}</p>
+            <p className="text-xs" style={{ color: "var(--tour-muted)" }}>{data.guideSub[lang]}</p>
           </div>
         </div>
 
         {/* Метрики */}
         <div className="grid grid-cols-3 gap-2 py-4 border-y border-black/[0.06] text-center mb-6">
           <div>
-            <p className="text-[11px] uppercase tracking-wider text-[#4A5568] font-medium">
+            <p className="text-[11px] uppercase tracking-wider font-medium" style={{ color: "var(--tour-muted)" }}>
               {data.durationLabel[lang]}
             </p>
-            <p className="text-sm font-bold text-[#171C24] mt-0.5">
+            <p className="text-sm font-bold mt-0.5" style={{ color: "var(--tour-heading)" }}>
               {data.durationValue[lang]}
             </p>
           </div>
           <div>
-            <p className="text-[11px] uppercase tracking-wider text-[#4A5568] font-medium">
+            <p className="text-[11px] uppercase tracking-wider font-medium" style={{ color: "var(--tour-muted)" }}>
               {data.formatLabel[lang]}
             </p>
-            <p className="text-sm font-bold text-[#171C24] mt-0.5">
+            <p className="text-sm font-bold mt-0.5" style={{ color: "var(--tour-heading)" }}>
               {data.formatValue[lang]}
             </p>
           </div>
           <div>
-            <p className="text-[11px] uppercase tracking-wider text-[#4A5568] font-medium">
+            <p className="text-[11px] uppercase tracking-wider font-medium" style={{ color: "var(--tour-muted)" }}>
               {data.languagesLabel[lang]}
             </p>
-            <p className="text-sm font-bold text-[#171C24] mt-0.5">
+            <p className="text-sm font-bold mt-0.5" style={{ color: "var(--tour-heading)" }}>
               {data.languagesValue[lang]}
             </p>
           </div>
@@ -75,7 +77,8 @@ export function BookingCard({ lang, data }: BookingCardProps) {
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full py-3.5 px-4 bg-brand-blue text-white rounded-2xl font-semibold text-center text-sm shadow-md hover:shadow-lg active:scale-[0.99] transition-all flex items-center justify-center gap-2"
+            className="w-full py-3.5 px-4 text-white rounded-2xl font-semibold text-center text-sm shadow-md hover:shadow-lg active:scale-[0.99] transition-all flex items-center justify-center gap-2"
+            style={{ backgroundColor: "var(--tour-accent)" }}
           >
             <span>{data.ctaPrimary[lang]}</span>
             <svg className="w-4 h-4 fill-current flex-shrink-0" viewBox="0 0 24 24" aria-hidden="true">
@@ -87,7 +90,8 @@ export function BookingCard({ lang, data }: BookingCardProps) {
             href="https://t.me/"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full py-3 px-4 bg-white border border-black/10 text-[#171C24] rounded-2xl font-medium text-center text-xs hover:bg-slate-50 transition-all"
+            className="w-full py-3 px-4 border rounded-2xl font-medium text-center text-xs hover:bg-slate-50 transition-all"
+            style={{ backgroundColor: "var(--tour-card-background)", borderColor: "var(--tour-border)", color: "var(--tour-heading)" }}
           >
             {data.ctaSecondary[lang]}
           </a>
