@@ -34,7 +34,7 @@ export function StickyCTA({
 
   return (
     <div
-      className={`fixed bottom-0 left-0 right-0 z-30 transition-transform duration-300 ${
+      className={`fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] left-0 right-0 z-30 transition-transform duration-300 md:bottom-20 ${
         hidden ? "translate-y-full" : "translate-y-0"
       }`}
       data-purpose="sticky-bottom-action"
